@@ -1,6 +1,6 @@
 from flask import Flask, request, jsonify
 from datetime import datetime, timezone
-from canonical_hash import canonical, hash_entry
+from audit.canonical_hash import canonical, hash_entry
 from common.internal_auth import internal_key_correct
 
 app = Flask(__name__)
