@@ -27,7 +27,6 @@ def test_wrong_internal_key():
 def test_correct_internal_key():
     payload = json.loads(login_allow_example_path.read_text())
     headers = {INTERNAL_KEY_HEADER: INTERNAL_KEY}
-    payload[INTERNAL_KEY_HEADER] = INTERNAL_KEY
     response = test_judge.post("/decide", json=payload, headers=headers)
     response_body = response.get_json()
     assert response.status_code == 200
