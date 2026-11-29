@@ -1,16 +1,16 @@
 # NEXT
 
-## Done (2026-11-27)
-- Shared internal key check (internal_key_correct) in common/internal_auth.py, used as a before_request hook in judge and stub
-- Stub now checks the key before reading the body; old inline check removed
-- Renamed warden-stub to warden_stub so it can be imported
-- Added examples/login_allow.json
-- Pytest auth tests for judge and stub (no key, wrong key, right key) using Flask's test client
-- Curl check: front door end-to-end allow, stub/judge 401 without key, health 200
+## Done (2026-11-29)
+- Fixed the always-true `or` decision assert in the judge and stub tests.
+- Stub right-key test fakes the forward to the judge with `unittest.mock.patch`; passes with the judge down.
+- Log book checks the internal key in `before_request` (401 `invalid_internal_key`); only `/health` is open, `/verify` needs the key too.
+- Log book pytest: no key, wrong key, right key.
+- Fixed the log book import (`audit.canonical_hash`); the log book now has to start from the repo root (`python -m audit.auditor`).
+- Started: front door fails closed when the stub judge is down.
 
 ## Next
-1. Stub right-key test: fake the forward to the judge with unittest.mock.patch so it runs without the judge up
-2. Log book: check the internal key (not on /health), plus pytest tests
-3. Front door: pass the judge's 400/401 through instead of turning them into 503
-4. Fix the old tests so pytest runs in one go (PYTHONPATH=. and no live-server dependence)
-5. Docs: reword the internal-auth line; mention the stub-to-judge hop, 400s and 503s
+1. Front door tests: patch both outgoing calls (stub judge and log book) and add the key, so the whole pytest suite runs green with no servers up.
+2. Check that the log book still starts from PyCharm with the new import (working dir = repo root).
+3. Front door passes the judge's 400/401 through instead of turning them into 503.
+4. Docs: internal key on all services (including `/verify`), the stub hop, the 400s and 503s.
+5. Stick to `test:` as the commit type from now on.
