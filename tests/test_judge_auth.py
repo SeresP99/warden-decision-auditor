@@ -32,4 +32,4 @@ def test_correct_internal_key():
     response_body = response.get_json()
     assert response.status_code == 200
     assert response_body["rule_id"] == "none"
-    assert response_body["decision"] == "allow" or "deny"
+    assert response_body["decision"] in ("allow", "deny")
