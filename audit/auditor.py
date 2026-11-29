@@ -1,6 +1,7 @@
 from flask import Flask, request, jsonify
 from datetime import datetime, timezone
 from canonical_hash import canonical, hash_entry
+from common.internal_auth import internal_key_correct
 
 app = Flask(__name__)
 log = []
@@ -10,6 +11,14 @@ previous_entry_hash = '0'
 @app.get("/health")
 def health():
     return jsonify({"status": "ok"})
+
+
+@app.before_request
+def check_internal_key():
+    if internal_key_correct(request):
+        return None
+
+    return jsonify({"status": "invalid_internal_key"}), 401
 
 
 @app.get("/verify")
