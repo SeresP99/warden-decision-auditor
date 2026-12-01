@@ -37,10 +37,22 @@ def judge_down(url, **kwargs):
     return MagicMock(status_code=200)
 
 
+def judge_rejects(url, **kwargs):
+    if "/decide" in url:
+        return MagicMock(status_code=401)
+    raise AssertionError(f"unexpected call: {url}")
+
+
 def test_login_attempt_front_door_failure_closed():
     with patch("ingest.upstream.requests.post", side_effect=judge_down):
         response = test_front_door.post("/events", json=json.loads(login_example_path.read_text()))
         assert response.status_code == 503
+
+
+def test_login_attempt_front_door_judge_rejects():
+    with patch("ingest.upstream.requests.post", side_effect=judge_rejects):
+        response = test_front_door.post("/events", json=json.loads(login_example_path.read_text()))
+        assert response.status_code == 401
 
 
 def test_login_attempt_front_door_happy_path():
